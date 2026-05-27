@@ -51,7 +51,7 @@ export PATH="/usr/local/bin:$PATH"
 export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$PATH
 export NVM_DIR="$HOME/.nvm"
-export EDITOR='vim'
+export EDITOR='nvim'
 
 export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
 
@@ -87,3 +87,11 @@ export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 . "$HOME/.atuin/bin/env"
 
 eval "$(atuin init zsh)"
+
+# bun completions
+[ -s "/Users/milafrerichs/.bun/_bun" ] && source "/Users/milafrerichs/.bun/_bun"
+
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"

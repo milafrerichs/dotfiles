@@ -2,6 +2,7 @@
 
 require 'erb'
 require 'date'
+require 'optparse'
 
 def doc
   "/Users/milafrerichs/Library/Mobile Documents/com~apple~CloudDocs/Planning/WeeklyPlanning.md"
@@ -9,7 +10,7 @@ end
 
 def date_of_next(day)
   date  = Date.parse(day)
-  delta = date > Date.today ? 0 : 7
+  delta = date >= Date.today ? 0 : 7
   date + delta
 end
 
@@ -56,8 +57,10 @@ class Week
 
   def initialize(this_week = false)
     @days = []
-    monday = date_of_next("Monday")
+    puts this_week
+    monday = if this_week then Date.parse("Monday") else date_of_next("Monday") end
     @week = (monday..(monday + 7)).to_a
+    puts @week
     one_thing
     @@week_length.times do |index|
       @days << Day.new(@week[index])
@@ -127,7 +130,13 @@ class Quarter
 end
 
 def main
-  @week = Week.new
+  options = {}
+  OptionParser.new do |opts|
+    opts.banner = "Usage: example.rb [options]"
+    opts.on("-t") #, "--thisweek", "This Weeks planning")
+  end.parse!(into: options)
+  @week = Week.new(options[:t])
+
 
   template_text = <<-EOF
   - # Week <%= week_format(@week.week)  %>

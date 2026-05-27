@@ -9,17 +9,27 @@ return {
 				"react",
 				"rust",
 				{
-					pattern = "([^/]+)/(?:__tests__/)?([^/.]+)(?:\\.(?:test|spec))?\\.ts$",
+					pattern = "([^/]+)/(.*).ts$",
 					target = {
 						{
-							target = "%1/__tests__/%2.test.ts",
-							context = "test",
-						},
-						{
-							target = "%1/%2.ts",
+							target = "/%1/%2.ts",
 							context = "implementation",
 						},
+						{
+							target = "/%1/__tests__/%2.test.ts",
+							context = "test",
+						},
 					},
+				},
+				{
+					pattern = "(.*)/([^/]+).ts$",
+					target = "%1/__tests__/%2.test.ts",
+					context = "test",
+				},
+				{
+					pattern = "(.*)/__tests__/([^/]+).test.ts$",
+					target = "%1/%2.ts",
+					context = "component",
 				},
 			},
 		})

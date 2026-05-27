@@ -5,14 +5,14 @@ return {
 		"nvim-lua/plenary.nvim",
 		"antoinemadec/FixCursorHold.nvim",
 		"nvim-treesitter/nvim-treesitter",
-		'nvim-neotest/neotest-vim-test',
+		--"nvim-neotest/neotest-vim-test",
 		"zidhuss/neotest-minitest",
 		"olimorris/neotest-rspec",
 		"nvim-neotest/neotest-python",
 		"marilari88/neotest-vitest",
 	},
 	config = function()
-		local devicons = require('nvim-web-devicons')
+		local devicons = require("nvim-web-devicons")
 		require("neotest").setup({
 			-- icons = {
 			-- passed = "\u{2714}"
@@ -23,13 +23,13 @@ return {
 				}),
 				require("neotest-rspec"),
 				require("neotest-minitest"),
-				require("neotest-vim-test")({
-					ignore_file_types = { "python", "vim", "lua" },
-				}),
+				--require("neotest-vim-test")({
+				--ignore_file_types = { "python", "vim", "lua", "ts", "js", "typescript", "javascript" },
+				--}),
 				require("neotest-vitest")({
-					vitestCommand = "encore test"
+					vitestCommand = "encore test",
 				}),
 			},
 		})
-	end
+	end,
 }
