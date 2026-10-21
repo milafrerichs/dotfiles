@@ -45,6 +45,10 @@ export PATH="/usr/local/heroku/bin:$PATH"
 export PATH="/usr/local/bin:$PATH"
 export PATH="$GOPATH/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+export EDITOR='nvim'
+
+export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
+
 # Added by serverless binary installer
 export PATH="$HOME/.serverless/bin:$PATH"
 export PATH="$DOTFILES/bin:$PATH"
@@ -66,3 +70,10 @@ command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh)"
 
 # Machine-specific overrides (not in git)
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+# bun completions
+# [ -s "/Users/milafrerichs/.bun/_bun" ] && source "/Users/milafrerichs/.bun/_bun"
+
+# bun
+# export BUN_INSTALL="$HOME/.bun"
+# export PATH="$BUN_INSTALL/bin:$PATH"

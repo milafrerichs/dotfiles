@@ -1,6 +1,39 @@
 return {
   'nvim-lualine/lualine.nvim',
     config = function()
+	local todo_cache = { text = "", last_read = 0 }
+	local todo_path = vim.fn.expand("~/Development/equimatch/todo.md")
+
+	local function read_next_todo()
+		local now = vim.loop.now()
+		if now - todo_cache.last_read < 30000 then
+			return todo_cache.text
+		end
+		todo_cache.last_read = now
+		local ok, lines = pcall(vim.fn.readfile, todo_path)
+		if not ok then
+			todo_cache.text = ""
+			return ""
+		end
+		for _, line in ipairs(lines) do
+			if line:match("^%s*-%s*%[ %]") then
+				local item = line:gsub("^%s*-%s*%[ %]%s*", "")
+				todo_cache.text = "TODO: " .. item
+				return todo_cache.text
+			end
+		end
+		todo_cache.text = "No open TODOs"
+		return todo_cache.text
+	end
+
+	-- Invalidate cache when todo.md is saved
+	vim.api.nvim_create_autocmd("BufWritePost", {
+		pattern = "*/equimatch/todo.md",
+		callback = function()
+			todo_cache.last_read = 0
+		end,
+	})
+
 	require('lualine').setup {
 	  options = {
 	    icons_enabled = true,
@@ -23,7 +56,7 @@ return {
 	  sections = {
 	    lualine_a = {'mode'},
 	    lualine_b = {'branch', 'diff' },
-	    lualine_c = {'filename'},
+	    lualine_c = {'filename', read_next_todo},
 	    lualine_x = {
 				function()
 					local ok, pomo = pcall(require, "pomo")
