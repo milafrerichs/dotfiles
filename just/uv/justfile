@@ -1,7 +1,7 @@
 
 
 build_and_install:
-	uv build && uv install tool .
+	uv build && uv tool install .
 
 run:
 	uv run

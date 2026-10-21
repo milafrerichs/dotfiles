@@ -89,3 +89,4 @@ alias eqm='tmuxinator equimatch'
 alias yts='just -g yts'
 alias avante='nvim -c "lua vim.defer_fn(function()require(\"avante.api\").zen_mode()end, 100)"'
 alias t='tmux'
+

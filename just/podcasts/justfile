@@ -1,3 +1,4 @@
+podcast_dir := home_directory() / 'Documents/news/podcasts'
 default_type := 'rss'
 default_limit := '1'
 bike_shed_feed := 'https://bikeshed.thoughtbot.com/rss'
@@ -14,7 +15,7 @@ default: last_all
 transcribe source limit=default_limit type=default_type:
 	@echo 'Transcribing {{source}}...'
 	#uv run main.py --type={{type}} --limit={{limit}} --source={{source}}
-	podcasts --type={{type}} --limit={{limit}} --source={{source}} --output-dir=/Users/milafrerichs/Documents/news/podcasts
+	podcasts --type={{type}} --limit={{limit}} --source={{source}} --output-dir={{podcast_dir}}
 
 t_ten limit=default_limit: (transcribe ten_percent_feed limit)
   @echo 'Ten Percent last {{limit}}…'

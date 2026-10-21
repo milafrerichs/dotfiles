@@ -1,6 +1,6 @@
-import './just/podcasts/justfile'
-import './just/uv/justfile'
-import './just/django/justfile'
+import '~/dotfiles/just/podcasts/justfile'
+import '~/dotfiles/just/uv/justfile'
+import '~/dotfiles/just/django/justfile'
 
 default_pattern := "extract_wisdom"
 

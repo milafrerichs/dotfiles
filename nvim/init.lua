@@ -20,4 +20,4 @@ require("config.options")
 require("config.secrets")
 require("lsp")
 
-local avante_commands = require("avante.commands")
+--local avante_commands = require("avante.commands")

@@ -49,6 +49,12 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.serverless/bin:$PATH"
 export PATH="$DOTFILES/bin:$PATH"
 
+# Encore
+if [ -d "$HOME/.encore" ]; then
+  export ENCORE_INSTALL="$HOME/.encore"
+  export PATH="$ENCORE_INSTALL/bin:$PATH"
+fi
+
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
