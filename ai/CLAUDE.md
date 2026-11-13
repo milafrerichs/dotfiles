@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 <!-- Owner: Mila Frerichs. -->
-<!-- Edited: 9.9.26 -->
+<!-- Edited: 12.11.26 -->
 
 ## Principles
 
@@ -30,6 +30,19 @@
 
 ## Default workflow — implementation work
 
+- Continue working until **all functional and non-functional requirements**
+  and acceptance criteria are implemented and verified. A partial solution,
+  passing tests alone, or a proposed next step is not completion.
+- When work has an associated ticket, **fetch its full content via Linear
+  MCP before planning or implementation**, including relevant comments and
+  linked requirements. Use those requirements and acceptance criteria as
+  the completion checklist alongside the user's instructions; don't rely
+  only on the ticket title or a summary.
+- Keep implementing, verifying, and fixing gaps until that checklist is
+  satisfied. If a genuine blocker requires user input or external access,
+  complete all independent work first, then report the blocker and the
+  exact requirements still unmet. Never claim completion with unmet or
+  unverified requirements.
 - Any request to **implement, build, fix, add, or change functionality**
   defaults to the `watched-run` skill: ticket -> plan -> plan review -> TDD
   -> self/critic review (hunk-anchored, recorded via Night Shift MCP
