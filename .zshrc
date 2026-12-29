@@ -30,6 +30,9 @@ plugins=(git rails ruby bundler heroku)
 
 source "$DOTFILES/zsh/aliases"
 
+# Keep agent instructions and skills linked (Claude Code, Codex)
+"$DOTFILES/link-agents.sh"
+
 # OS-specific config
 case "$OSTYPE" in
   darwin*) source "$DOTFILES/zsh/macos.zsh" ;;

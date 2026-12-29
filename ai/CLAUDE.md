@@ -58,6 +58,11 @@
   methodology rather than assuming this file describes it.
 - if no ticket exists ask to create one and use the Linear MCP to create it
 
+## Frontend work
+
+- Always include a visual preview of frontend features you implement or
+  change in your response. If a preview is unavailable, explain why.
+
 ## Planning
 
 - Before writing code: check available skills, then produce a task list
@@ -72,11 +77,10 @@
 
 ## Skills
 
-Skills (including `tdd`, `sandi-metz-reviewer`, `clean-code`,
-`boundary-testing`, `structured-logging`, `watched-run`, and anything else
-in the catalog) are served via the **Skill MCP server**, not local
-`/mnt/skills/` files. Before assuming a skill doesn't exist, or before
-writing out a procedure by hand:
+Skills in `~/dotfiles/ai/agents/skills` are linked locally into Claude Code
+and Codex by `~/dotfiles/link-agents.sh`. Use the local skill when there is
+one. The **Skill MCP server** serves the rest of the catalog. Before assuming
+a skill doesn't exist, or before writing out a procedure by hand:
 
 - `Skill MCP:list_skills` / `Skill MCP:search` — discover what's available
 - `Skill MCP:get_skill` — load a skill's full content by name when you're

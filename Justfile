@@ -14,3 +14,7 @@ t3add project_title:
 # Preview dependencies of T3 worktrees idle for 7+ days; add --delete to remove them.
 worktree-deps-clean *args:
 	~/dotfiles/bin/worktree-deps-clean.py {{args}}
+
+# Link shared agent instructions and skills into Claude Code and Codex.
+link-agents:
+	~/dotfiles/link-agents.sh
