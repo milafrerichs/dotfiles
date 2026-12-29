@@ -1,0 +1,30 @@
+{
+  "enabledPlugins": {
+    "ticket-to-mvp@synced": false,
+    "py-scraper-fetch@synced": false,
+    "outreach-dashboard@synced": false,
+    "night-shift-scout@synced": false,
+    "night-shift-prep@synced": false,
+    "equimatch-reveal-slides@synced": false,
+    "pipeline-qa@synced": false,
+    "scoping-v2@synced": false,
+    "ticket-to-spec@synced": false,
+    "equimatch-analyst@synced": false,
+    "night-shift@synced": false,
+    "scope-builder@synced": false,
+    "code-quality@synced": false,
+    "inven-export-cleaner@synced": false,
+    "gdpr-target-reply@synced": false,
+    "client-kickoff-deck@synced": false,
+    "hospitality-form@synced": false,
+    "target-call-prep@synced": false,
+    "sales-prep@synced": false,
+    "prefect-stats@synced": false,
+    "equimatch-brand-guidelines@synced": false,
+    "powerpoint@synced": false,
+    "slides@synced": false,
+    "growth-marketer@synced": false,
+    "equimatch-brand@synced": false,
+    "chat-sdk@synced": false
+  }
+}
