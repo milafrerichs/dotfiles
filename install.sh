@@ -44,6 +44,8 @@ link_file .gitconfig ~/.gitconfig
 link_file Justfile ~/justfile
 link_file nvim ~/.config/nvim
 
+"$DOTFILES/link-agents.sh"
+
 if [ ! -d "$HOME/.oh-my-zsh" ]; then
   RUNZSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 fi
